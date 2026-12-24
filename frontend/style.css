@@ -1,0 +1,32 @@
+:root { --desk:#23343b; --folder:#e3c98f; --paper:#fbfaf6; --ink:#1d2226; --stamp:#a8322d; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--desk); color:var(--paper); font:16px/1.5 'Atkinson Hyperlegible', sans-serif; }
+main { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:24px; max-width:1200px; margin:auto; padding:24px; }
+h1, h2, summary b { font-family:'Special Elite', monospace; font-weight:400; }
+h1 { font-size:44px; margin:0 0 16px; }
+.drop { display:block; border:2px dashed var(--folder); padding:28px; cursor:pointer; }
+.drop.over { background:#ffffff1a; }
+.drop input { display:block; margin-top:8px; }
+.case { position:relative; background:var(--paper); color:var(--ink); border-top:16px solid var(--folder); padding:16px; margin:20px 0; }
+.case summary { cursor:pointer; color:var(--stamp); font-size:20px; padding-right:80px; }
+.case.closed::after { content:'CLOSED'; position:absolute; top:8px; right:12px; transform:rotate(-12deg); border:3px solid var(--stamp); color:var(--stamp); padding:2px 8px; font:18px 'Special Elite'; animation:stamp .25s; }
+@keyframes stamp { from { transform:rotate(-12deg) scale(2); opacity:0; } }
+aside { position:sticky; top:24px; height:calc(100vh - 48px); display:flex; flex-direction:column; background:var(--paper); color:var(--ink); padding:16px; }
+aside h2 { margin:0; }
+#log { flex:1; overflow-y:auto; margin:12px 0; }
+.you, .bot { padding:10px 12px; margin:8px 0; }
+.you { background:var(--folder); margin-left:40px; }
+.bot { background:#ecebe6; overflow-x:auto; }
+#chat { display:flex; gap:8px; }
+input#q { flex:1; min-width:0; padding:12px; font:inherit; }
+button { padding:10px 18px; background:var(--folder); border:0; font:inherit; cursor:pointer; }
+button:disabled { opacity:.5; cursor:default; }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+td, th { border-bottom:1px solid #ccc; padding:4px 8px; text-align:left; }
+pre { white-space:pre-wrap; background:#eee; padding:8px; }
+@media (max-width:860px) { main { grid-template-columns:minmax(0,1fr); } aside { position:static; height:70vh; } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
+nav { display:flex; gap:8px; margin-top:8px; }
+nav button:disabled { opacity:1; background:var(--ink); color:var(--paper); }
+#history { flex:1; overflow-y:auto; margin:12px 0; }
+#chat[hidden] { display:none; }

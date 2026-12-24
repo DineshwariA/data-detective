@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Detective</title>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <main>
+    <section>
+      <h1>Data Detective</h1>
+      <label class="drop" id="drop">Drop a CSV here, or click to choose one
+        <input type="file" id="file" accept=".csv">
+      </label>
+      <p id="status" role="status"></p>
+      <button id="report" hidden>Download case report</button>
+      <div id="cases"></div>
+    </section>
+    <aside>
+      <h2>Question the detective</h2>
+      <nav><button type="button" id="tabChat">Chat</button><button type="button" id="tabHistory">History</button></nav>
+      <div id="log" aria-live="polite"><p>Upload a file, then ask me about it.</p></div>
+      <div id="history" hidden></div>
+      <form id="chat">
+        <input id="q" placeholder="Which month dropped most?" aria-label="Question" required disabled>
+        <button id="ask" disabled>Ask</button>
+      </form>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
